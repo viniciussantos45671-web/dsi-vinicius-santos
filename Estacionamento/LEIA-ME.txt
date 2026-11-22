@@ -1,0 +1,21 @@
+Estacionamento - Java + MySQL + NetBeans (Partes I e II)
+(sem usar o MySQL Command Line Client)
+
+PARTE I
+1. Deixe o MySQL Server instalado e ligado (usuario root, senha em branco,
+   como no tutorial).
+2. NetBeans: novo projeto > Java > Aplicativo Java, nome "Estacionamento", pasta C:\psv
+3. Crie o pacote psv e copie para ele os arquivos de src/psv
+4. Botao direito em Bibliotecas > Adicionar JAR/pasta > mysql-connector-java
+   (caminho relativo)
+5. Execute CriarBanco.java (Shift+F6) UMA vez. Ele cria o banco "estacionamento"
+   e a tabela "carro". Deve aparecer no console:
+       Banco estacionamento pronto.
+       Tabela carro pronta.
+6. Teste.java: Shift+F6 para testar a conexao e o CRUD
+
+PARTE II
+7. FrmCarro.java: F6 (ou Shift+F6) para abrir a tela
+8. Jar (opcional, como no PDF): exclua a Main.java criada com o projeto,
+   renomeie FrmCarro para Main (Refatorar > Renomear), rode F6 e depois
+   Shift+F11 (Limpar e Construir). O jar fica em dist/Estacionamento.jar
