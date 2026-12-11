@@ -1,9 +1,9 @@
 package psv;
 
-import java.sql.*;//Importação do pacote que contém a classe Connection
+import java.sql.*;
 
-public class Conexao {//Nome da classe
-
+public class Conexao {
+    
     public static Connection abrirConexao() {
         Connection con = null;
         try {
@@ -24,7 +24,7 @@ public class Conexao {//Nome da classe
         return con;
     }
 
-    // No SQLite o banco é um arquivo: a tabela é criada aqui, na primeira conexão
+  
     private static void criarTabela(Connection con) throws SQLException {
         String sql = "create table if not exists carro(";
         sql += "placa char(7) not null primary key,";
