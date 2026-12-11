@@ -7,13 +7,13 @@ import javax.swing.JOptionPane;
 
 public class FrmCarro extends javax.swing.JFrame {
 
-    /** Creates new form FrmCarro */
+   
     public FrmCarro() {
         initComponents();
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">
+ 
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
