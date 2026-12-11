@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastramento de veículos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #eee; }
+        header { background: #fff; padding: 12px 24px; }
+        h1 { margin: 0; font-size: 22px; color: #cc6600; }
+        main { max-width: 760px; margin: 0 auto; padding: 16px; }
+        form { background: #ccc; padding: 16px; }
+        label { display: block; margin-bottom: 10px; font-weight: bold; }
+        input { display: block; width: 100%; box-sizing: border-box; padding: 6px; }
+        .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        button, .botoes a { padding: 8px 16px; border: 1px solid #888; background: #f4f4f4;
+            color: #000; text-decoration: none; font-size: 14px; cursor: pointer; }
+        .mensagem { color: #c03030; font-weight: bold; min-height: 1.2em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; background: #fff; }
+        th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; }
+        td a { color: inherit; display: block; }
+        tr:hover { background: #cfe0f3; }
+    </style>
+</head>
+<body>
+<header><h1>Cadastramento de veículos</h1></header>
+<main>
+    <form th:object="${carro}" method="post">
+        <label>Placa
+            <input type="text" th:field="*{placa}" maxlength="7" minlength="7" required>
+        </label>
+        <label>Cor
+            <input type="text" th:field="*{cor}" maxlength="20">
+        </label>
+        <label>Descrição
+            <input type="text" th:field="*{descricao}" maxlength="100">
+        </label>
+
+        <p class="mensagem" th:text="${mensagem}"></p>
+
+        <div class="botoes">
+            <button type="submit" th:formaction="@{/incluir}">Incluir</button>
+            <button type="submit" th:formaction="@{/alterar}">Alterar</button>
+            <button type="submit" th:formaction="@{/excluir}"
+                    onclick="return confirm('Deseja excluir esse veículo?')">Excluir</button>
+            <button type="submit" th:formaction="@{/pesquisar}" formmethod="get" formnovalidate>Pesquisar</button>
+            <a th:href="@{/}">Limpar</a>
+        </div>
+    </form>
+
+    <table th:if="${lista != null}">
+        <thead>
+            <tr><th>Placa</th><th>Cor</th><th>Descrição</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${lista}">
+                <td><a th:href="@{/pesquisar(placa=${c.placa},cor=${c.cor},descricao=${c.descricao})}"
+                       th:text="${c.placa}"></a></td>
+                <td th:text="${c.cor}"></td>
+                <td th:text="${c.descricao}"></td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
